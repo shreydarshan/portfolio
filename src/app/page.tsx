@@ -5,7 +5,6 @@ import { BuildingSystems } from "@/components/sections/BuildingSystems";
 import { Work } from "@/components/sections/Work";
 import { Journey } from "@/components/sections/Journey";
 import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (

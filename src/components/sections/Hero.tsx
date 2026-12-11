@@ -60,7 +60,7 @@ export function Hero() {
                 href="#contact" 
                 className="group px-8 py-4 bg-transparent border border-white/20 text-white font-bold uppercase tracking-widest text-sm rounded-full transition-all hover:border-white/50 hover:bg-white/5 flex items-center gap-3"
               >
-                <span>Let's Connect</span>
+                <span>Let&apos;s Connect</span>
                 <Mail size={16} className="group-hover:text-[var(--accent-light)] transition-colors" />
               </a>
             </div>

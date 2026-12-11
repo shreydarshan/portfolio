@@ -78,7 +78,6 @@ export const projects: Project[] = [
       "Green-wave Concept Implementation"
     ],
     githubUrl: "https://github.com/shreydarshan/swarm-traffic-signal-simulation",
-    image: "/images/projects/swarm-traffic.jpg",
     featured: true,
   }
 ];

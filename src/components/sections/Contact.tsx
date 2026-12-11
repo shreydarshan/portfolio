@@ -32,7 +32,7 @@ export function Contact() {
             className="max-w-2xl"
           >
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-6">
-              LET'S BUILD <br />
+              LET&apos;S BUILD <br />
               <span className="text-white/40">TOGETHER.</span>
             </h2>
             <p className="text-lg md:text-xl text-white/60 font-medium">
