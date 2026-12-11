@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export function About() {
   return (
-    <section id="about" className="py-24 md:py-32 px-6 md:px-12 relative z-10 bg-[#050506]/40 backdrop-blur-sm border-t border-[#24242b]">
+    <section id="about" className="py-24 md:py-32 px-6 md:px-12 relative z-10 bg-[#050506]/25 border-t border-[#24242b]">
       <div className="container mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           
@@ -77,21 +77,16 @@ export function About() {
               whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative w-full max-w-[400px] aspect-[4/5] rounded-2xl overflow-hidden glass-panel group"
+              className="relative w-full max-w-[400px] aspect-[4/5] rounded-2xl overflow-hidden glass-panel bg-[#0a0a0a] group"
             >
               {/* Image with hover effect (grayscale to color) */}
               <Image 
                 src="/images/profile.jpeg"
                 alt="Shrey Darshan"
                 fill
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out opacity-80 group-hover:opacity-100 group-hover:scale-105"
+                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out opacity-85 group-hover:opacity-100 group-hover:scale-105"
                 onError={(e) => e.currentTarget.style.display = 'none'}
               />
-              {/* Fallback styling if image is missing */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white/40 -z-10 bg-[#0a0a0a]">
-                <p className="text-sm uppercase tracking-widest font-bold">Profile Picture</p>
-                <p className="text-xs mt-2">Place image at /images/profile.jpeg</p>
-              </div>
               
               {/* Decorative Frame Elements */}
               <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-white/40 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1"></div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -9,7 +9,6 @@ const links = [
   { name: "Work", href: "#work" },
   { name: "Skills", href: "#skills" },
   { name: "Systems", href: "#systems" },
-  { name: "Journey", href: "#journey" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -17,36 +16,74 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const manualTargetRef = useRef<string | null>(null);
+  const scrollTimeoutRef = useRef<number | null>(null);
+
+  const handleNavClick = (sectionId: string) => {
+    manualTargetRef.current = sectionId;
+    if (scrollTimeoutRef.current !== null) {
+      window.clearTimeout(scrollTimeoutRef.current);
+    }
+    setActiveSection(sectionId);
+    scrollTimeoutRef.current = window.setTimeout(() => {
+      manualTargetRef.current = null;
+      scrollTimeoutRef.current = null;
+    }, 1000);
+  };
 
   useEffect(() => {
+    const clearManualLock = () => {
+      manualTargetRef.current = null;
+      if (scrollTimeoutRef.current !== null) {
+        window.clearTimeout(scrollTimeoutRef.current);
+        scrollTimeoutRef.current = null;
+      }
+    };
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      // Simple scroll spy
-      const sections = links.map(link => link.name.toLowerCase());
+      const sections = links.map((link) => link.name.toLowerCase());
       let current = "";
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            current = section;
-            break;
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
+
+      if (window.scrollY < 100) {
+        current = "";
+      } else if (isAtBottom) {
+        current = "contact";
+      } else {
+        for (const section of sections) {
+          const element = document.getElementById(section);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top <= 160) {
+              current = section;
+            }
           }
         }
       }
-      
-      if (window.scrollY < 100) {
-        current = ""; // At top
+
+      if (manualTargetRef.current !== null) {
+        if (current === manualTargetRef.current) {
+          clearManualLock();
+        }
+        return;
       }
-      
+
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Init
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", clearManualLock, { passive: true });
+    window.addEventListener("touchstart", clearManualLock, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", clearManualLock);
+      window.removeEventListener("touchstart", clearManualLock);
+      clearManualLock();
+    };
   }, []);
 
   return (
@@ -59,7 +96,11 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-        <a href="#home" className="text-xl font-black tracking-widest uppercase hover:text-[var(--accent)] transition-colors">
+        <a
+          href="#home"
+          onClick={() => handleNavClick("")}
+          className="text-xl font-black tracking-widest uppercase hover:text-[var(--accent)] transition-colors"
+        >
           SD.
         </a>
         
@@ -71,7 +112,8 @@ export function Navbar() {
               <a 
                 key={link.name}
                 href={link.href}
-                className={`text-[12px] font-bold tracking-[0.15em] uppercase transition-all duration-300 relative px-2 py-1 ${
+                onClick={() => handleNavClick(link.name.toLowerCase())}
+                className={`text-[12px] font-bold tracking-[0.15em] uppercase transition-colors duration-200 relative px-2 py-1 ${
                   isActive ? "text-white" : "text-white/60 hover:text-white"
                 }`}
               >
@@ -80,7 +122,7 @@ export function Navbar() {
                   <motion.div 
                     layoutId="navbar-indicator"
                     className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[var(--accent)] rounded-full"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
               </a>
@@ -121,7 +163,10 @@ export function Navbar() {
                   <motion.a 
                     key={link.name}
                     href={link.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => {
+                      handleNavClick(link.name.toLowerCase());
+                      setIsOpen(false);
+                    }}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}

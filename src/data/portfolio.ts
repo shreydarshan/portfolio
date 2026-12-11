@@ -11,7 +11,7 @@ export interface Project {
   keyFeatures: string[];
   githubUrl?: string;
   liveUrl?: string;
-  image: string;
+  image?: string;
   featured: boolean;
 }
 
@@ -34,8 +34,8 @@ export const projects: Project[] = [
       "Offline-first Functionality",
       "Cloud/Backend Synchronization"
     ],
-    githubUrl: "https://github.com/shreydarshan",
-    image: "/images/projects/lumen-books.png",
+    githubUrl: "https://github.com/shreydarshan/lumen-books",
+    image: "/images/projects/LumenBooks.png",
     featured: true,
   },
   {
@@ -56,7 +56,8 @@ export const projects: Project[] = [
       "Offline-first Workflow"
     ],
     githubUrl: "https://github.com/shreydarshan/Anda-Vyapar",
-    image: "/images/projects/anda-vyapar.png",
+    liveUrl: "https://andavyapar.vercel.app/",
+    image: "/images/projects/Andavyapar.png",
     featured: true,
   },
   {
@@ -84,7 +85,7 @@ export const projects: Project[] = [
 
 export const skills = {
   programming: ["Python", "C", "SQL"],
-  aiml: ["Machine Learning", "Data Analysis", "AI Applications", "NLP Concepts"],
+  aiml: ["Machine Learning", "Data Analysis", "AI Applications"],
   development: ["HTML", "CSS", "JavaScript", "React"],
   databasesTools: ["Git", "GitHub", "Supabase", "Oracle RDBMS", "VS Code", "Jupyter", "Google Colab"]
 };
@@ -97,10 +98,8 @@ export const education = {
 };
 
 export const certifications = [
-  "Red Hat Certified",
   "NPTEL Certifications",
-  "Oracle RDBMS",
-  "Coursera"
+  "Coursera Certifications"
 ];
 
 export const socialLinks = {

@@ -28,7 +28,7 @@ export function Skills() {
   const entries = Object.entries(skills);
   
   return (
-    <section id="skills" className="py-24 px-6 md:px-12 bg-[#050506]/40 backdrop-blur-sm relative z-10 border-t border-[#24242b]">
+    <section id="skills" className="py-24 px-6 md:px-12 bg-[#050506]/25 relative z-10 border-t border-[#24242b]">
       <div className="container mx-auto max-w-7xl">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -58,9 +58,7 @@ export function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`group relative flex flex-col h-[320px] rounded-2xl bg-[#0D0D10] border ${
-                  category === "aiml" ? "border-indigo-500/40 shadow-[0_0_20px_rgba(99,102,241,0.05)]" : "border-[#24242B]"
-                } p-8 overflow-hidden transition-all hover:border-white/20 hover:-translate-y-1`}
+                className="group relative flex flex-col h-[320px] rounded-2xl bg-[#0D0D10] border border-[#24242B] p-8 overflow-hidden transition-all hover:border-indigo-500/40 hover:shadow-[0_0_20px_rgba(99,102,241,0.08)] hover:-translate-y-1"
               >
                 {/* Background Accent Glow on Hover */}
                 <div className="absolute -inset-4 bg-gradient-to-b from-[var(--accent)]/0 to-[var(--accent)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10" />

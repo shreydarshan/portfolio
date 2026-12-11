@@ -22,7 +22,7 @@ const LinkedinIcon = () => (
 
 export function Contact() {
   return (
-    <section id="contact" className="py-16 md:py-24 px-6 md:px-12 bg-[#050506]/40 backdrop-blur-sm text-white relative z-10 overflow-hidden border-t border-[#24242b]">
+    <section id="contact" className="py-16 md:py-24 px-6 md:px-12 bg-[#050506]/25 text-white relative z-10 overflow-hidden border-t border-[#24242b]">
       <div className="container mx-auto max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 border-b border-white/10 pb-16">
           <motion.div 

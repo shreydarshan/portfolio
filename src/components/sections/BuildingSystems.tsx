@@ -13,7 +13,7 @@ const stages = [
 
 export function BuildingSystems() {
   return (
-    <section id="systems" className="py-24 px-6 md:px-12 bg-[#050506]/40 backdrop-blur-sm relative z-10 border-t border-[#24242b] overflow-hidden">
+    <section id="systems" className="py-24 px-6 md:px-12 bg-[#050506]/25 relative z-10 border-t border-[#24242b] overflow-hidden">
       <div className="container mx-auto max-w-7xl">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

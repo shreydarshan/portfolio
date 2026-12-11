@@ -5,7 +5,7 @@ import { education, certifications } from "@/data/portfolio";
 
 export function Journey() {
   return (
-    <section id="journey" className="py-24 px-6 md:px-12 bg-[#050506]/40 backdrop-blur-sm text-white relative z-10 border-t border-[#24242b]">
+    <section id="journey" className="py-24 px-6 md:px-12 bg-[#050506]/25 text-white relative z-10 border-t border-[#24242b]">
       <div className="container mx-auto max-w-7xl">
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 lg:gap-20">

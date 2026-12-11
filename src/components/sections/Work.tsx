@@ -98,7 +98,7 @@ export function Work() {
   const activeProject = projects[activeIdx];
 
   return (
-    <section id="work" className="py-24 px-6 md:px-12 relative z-10 border-t border-[#24242b] bg-[#050506]/40 backdrop-blur-sm">
+    <section id="work" className="py-24 px-6 md:px-12 relative z-10 border-t border-[#24242b] bg-[#050506]/25">
       <div className="container mx-auto max-w-7xl">
         
         {/* Header */}
@@ -110,7 +110,7 @@ export function Work() {
           className="mb-12 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4"
         >
           <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-[#F5F5F5]">
-            SELECTED WORK
+            PROJECTS
           </h2>
           <span className="text-sm font-bold tracking-widest text-[var(--accent-light)]">
             03 PROJECTS
@@ -156,7 +156,7 @@ export function Work() {
                 
                 {/* Visual Area (Top 60-70%) */}
                 <div className="relative w-full h-[300px] lg:h-[400px] border-b border-white/10 bg-[#111]">
-                  {activeProject.id === "lumen-books" || activeProject.id === "anda-vyapar" ? (
+                  {(activeProject.id === "lumen-books" || activeProject.id === "anda-vyapar") && activeProject.image ? (
                     <Image 
                       src={activeProject.image}
                       alt={activeProject.title}
@@ -168,7 +168,7 @@ export function Work() {
                   ) : null}
                   
                   {/* Category Tag */}
-                  <div className="absolute top-4 left-4 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10">
+                  <div className="absolute top-4 left-4 z-30 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-white/80">
                       {activeProject.category}
                     </span>
